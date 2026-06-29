@@ -16,7 +16,8 @@
     
     <style>
         body {
-            font-family: 'Prompt', sans-serif;
+            /* เพิ่ม Tahoma เป็นฟอนต์สำรองกันข้อความหายในมือถือ */
+            font-family: 'Prompt', Tahoma, sans-serif;
             background-color: #f3f4f6;
         }
         .file-upload-wrapper {
@@ -40,15 +41,15 @@
 
     <div id="captureArea" class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8" style="background-color: #f3f4f6;">
         
-        <!-- Header (ล็อกโครงสร้างด้วย Inline CSS ป้องกันเลย์เอาต์พังตอนแคปรูป) -->
+        <!-- Header -->
         <header class="mb-6 bg-white p-6 rounded-xl shadow-sm" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
             <div style="display: flex; flex-direction: column; align-items: flex-start;">
-                <!-- ส่วนหัวข้อ (เอากรอบออก) -->
+                <!-- ส่วนหัวข้อ -->
                 <h1 style="font-size: 28px; font-weight: 700; color: #3730a3; display: flex; align-items: center; margin: 0; line-height: 1.2;">
                     <i class="fa-solid fa-syringe" style="color: #4f46e5; margin-right: 12px; font-size: 26px;"></i>
                     สรุปมูลค่าคงคลังวัคซีน
                 </h1>
-                <!-- ส่วนกล่องวันที่ (เอากรอบออก) -->
+                <!-- ส่วนกล่องวันที่ -->
                 <div style="margin-top: 12px; display: flex; align-items: center;">
                     <i class="fa-regular fa-calendar-days" style="color: #3b82f6; font-size: 20px; margin-right: 10px;"></i>
                     <span id="currentDateDisplay" style="color: #4338ca; font-size: 20px; font-weight: 700; margin: 0; padding: 0; line-height: 1;">เดือน ............. ปี ................</span>
@@ -112,25 +113,53 @@
             </div>
         </div>
 
-        <!-- Dashboard Cards (เปลี่ยนเป็นสีทึบ ป้องกัน Gradient เพี้ยนตอนแคปรูป) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            <!-- Card 1: Central Value -->
-            <div class="rounded-xl shadow-lg p-6 text-white relative overflow-hidden" style="background-color: #2563eb;">
-                <i class="fa-solid fa-coins absolute -right-4 -bottom-4 text-8xl text-white opacity-20"></i>
+        <!-- Dashboard Cards Section -->
+        <div class="mb-8">
+            
+            <!-- 1. มูลค่าเบิก สปสช. -->
+            <div class="rounded-xl shadow-lg p-6 text-white relative overflow-hidden mb-6" style="background-color: #2563eb;">
+                <i class="fa-solid fa-building-columns absolute -right-4 -bottom-4 text-8xl text-white opacity-20"></i>
                 <div class="relative z-10">
-                    <h2 class="text-blue-100 font-medium text-lg mb-1">มูลค่าเบิกจากส่วนกลาง (สปสช.)</h2>
+                    <h2 class="text-blue-100 font-medium text-lg mb-1">มูลค่าเบิก สปสช.</h2>
                     <div class="text-4xl font-bold tracking-tight mb-2" id="centralTotalVal">0.00 <span class="text-xl font-normal">฿</span></div>
                 </div>
             </div>
 
-            <!-- Card 2: PCU Total Value -->
-            <div class="rounded-xl shadow-lg p-6 text-white relative overflow-hidden" style="background-color: #059669;">
-                <i class="fa-solid fa-hand-holding-dollar absolute -right-4 -bottom-4 text-8xl text-white opacity-20"></i>
-                <div class="relative z-10">
-                    <h2 class="text-emerald-100 font-medium text-lg mb-1">มูลค่ารวมทั้งหมดที่ รพ.สต. เบิก</h2>
-                    <div class="text-4xl font-bold tracking-tight mb-2" id="pcuTotalVal">0.00 <span class="text-xl font-normal">฿</span></div>
+            <!-- 2. หัวข้อย่อย สรุปมูลค่าเบิกจ่าย -->
+            <h3 class="text-lg font-bold text-gray-700 mb-4" style="display: flex; align-items: center;">
+                <i class="fa-solid fa-chart-pie text-emerald-600" style="margin-right: 8px;"></i> สรุปมูลค่าเบิกจ่าย
+            </h3>
+
+            <!-- 3. ข้อมูลแยกประเภทเบิกจ่าย (3 คอลัมน์) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-grid-export">
+                <!-- ปฐมภูมิ -->
+                <div class="rounded-xl shadow-lg p-6 text-white relative overflow-hidden" style="background-color: #0d9488;">
+                    <i class="fa-solid fa-user-doctor absolute -right-4 -bottom-4 text-7xl text-white opacity-20"></i>
+                    <div class="relative z-10">
+                        <h2 class="text-teal-100 font-medium text-md mb-1">หน่วยบริการปฐมภูมิ</h2>
+                        <div class="text-3xl font-bold tracking-tight mb-2" id="pcuPrimaryTotalVal">0.00 <span class="text-lg font-normal">฿</span></div>
+                    </div>
+                </div>
+
+                <!-- รพ.สต. อื่นๆ -->
+                <div class="rounded-xl shadow-lg p-6 text-white relative overflow-hidden" style="background-color: #d97706;">
+                    <i class="fa-solid fa-house-medical absolute -right-4 -bottom-4 text-7xl text-white opacity-20"></i>
+                    <div class="relative z-10">
+                        <h2 class="text-amber-100 font-medium text-md mb-1">รพ.สต. อื่นๆ</h2>
+                        <div class="text-3xl font-bold tracking-tight mb-2" id="pcuOtherTotalVal">0.00 <span class="text-lg font-normal">฿</span></div>
+                    </div>
+                </div>
+
+                <!-- รวมทั้งหมด -->
+                <div class="rounded-xl shadow-lg p-6 text-white relative overflow-hidden" style="background-color: #059669;">
+                    <i class="fa-solid fa-hand-holding-dollar absolute -right-4 -bottom-4 text-7xl text-white opacity-20"></i>
+                    <div class="relative z-10">
+                        <h2 class="text-emerald-100 font-medium text-md mb-1">รวมมูลค่าเบิกจ่ายทั้งหมด</h2>
+                        <div class="text-3xl font-bold tracking-tight mb-2" id="pcuTotalVal">0.00 <span class="text-lg font-normal">฿</span></div>
+                    </div>
                 </div>
             </div>
+
         </div>
 
         <!-- Table Section -->
@@ -139,7 +168,6 @@
                 <h3 class="text-lg font-semibold text-gray-700" style="display: flex; align-items: center;">
                     <i class="fa-solid fa-list-ul text-emerald-500 mr-2"></i> สรุปมูลค่าแยกตาม รพ.สต. / หน่วยบริการ
                 </h3>
-                <!-- ส่วนรายการ (เอากรอบออก) -->
                 <span class="text-emerald-600 font-semibold text-sm" id="hospitalCount">0 รายการ</span>
             </div>
             <div class="overflow-x-auto">
@@ -181,43 +209,33 @@
         // Data State
         let state = {
             centralTotal: 0,
+            pcuPrimaryTotal: 0,
+            pcuOtherTotal: 0,
             pcuTotal: 0,
             pcuList: []
         };
 
         const currencyFormatter = new Intl.NumberFormat('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-        // Set Current Month and Year
         function setCurrentDate() {
-            const months = [
-                "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
-                "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
-            ];
+            const months = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
             const date = new Date();
             const monthName = months[date.getMonth()];
-            const year = date.getFullYear() + 543; // แปลงเป็น พ.ศ.
-            
+            const year = date.getFullYear() + 543;
             document.getElementById('currentDateDisplay').innerText = `เดือน ${monthName} ปี ${year}`;
         }
-        
-        // เรียกใช้งานตอนโหลดหน้าเว็บ
         setCurrentDate();
 
-        // DOM
         const centralInput = document.getElementById('centralFileInput');
         const pcuInput = document.getElementById('pcuFileInput');
         
-        // 1. จัดการไฟล์ส่วนกลาง
         if(centralInput) {
             centralInput.addEventListener('change', async (e) => {
                 const file = e.target.files[0];
                 if (!file) return;
-
                 showAlert(`กำลังอ่านไฟล์ส่วนกลาง: ${file.name}...`);
                 document.getElementById('labelCentral').innerText = file.name;
-                
-                state.centralTotal = 0; // Reset before process
-                
+                state.centralTotal = 0;
                 try {
                     await processCentralFile(file);
                     document.getElementById('statusCentral').classList.replace('text-gray-200', 'text-blue-500');
@@ -229,18 +247,16 @@
             });
         }
 
-        // 2. จัดการไฟล์ รพ.สต.
         if(pcuInput) {
             pcuInput.addEventListener('change', async (e) => {
                 const file = e.target.files[0];
                 if (!file) return;
-
                 showAlert(`กำลังอ่านไฟล์ รพ.สต.: ${file.name}...`);
                 document.getElementById('labelPcu').innerText = file.name;
-                
-                state.pcuTotal = 0; // Reset before process
+                state.pcuPrimaryTotal = 0;
+                state.pcuOtherTotal = 0;
+                state.pcuTotal = 0; 
                 state.pcuList = [];
-                
                 try {
                     await processPcuFile(file);
                     document.getElementById('statusPcu').classList.replace('text-gray-200', 'text-emerald-500');
@@ -259,7 +275,6 @@
                     try {
                         const data = new Uint8Array(e.target.result);
                         const workbook = XLSX.read(data, {type: 'array'});
-                        
                         let foundData = false;
                         workbook.SheetNames.forEach(sheetName => {
                             const jsonData = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { defval: "" });
@@ -271,7 +286,6 @@
                                 });
                             }
                         });
-                        
                         if(!foundData) alert("แจ้งเตือน: ไม่พบคอลัมน์ 'Expr1' ในไฟล์ส่วนกลางที่อัปโหลด");
                         resolve();
                     } catch (err) { reject(err); }
@@ -288,7 +302,6 @@
                     try {
                         const data = new Uint8Array(e.target.result);
                         const workbook = XLSX.read(data, {type: 'array'});
-                        
                         let foundData = false;
                         workbook.SheetNames.forEach(sheetName => {
                             const jsonData = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { defval: "" });
@@ -299,9 +312,13 @@
                                     jsonData.forEach(row => {
                                         const custName = row['CustName'];
                                         const val = parseFloat(row['SumOfTotalValue']);
-                                        
                                         if (custName && !isNaN(val)) {
                                             state.pcuTotal += val;
+                                            if (custName.includes('ปฐมภูมิ')) {
+                                                state.pcuPrimaryTotal += val;
+                                            } else {
+                                                state.pcuOtherTotal += val;
+                                            }
                                             const existing = state.pcuList.find(p => p.name === custName);
                                             if (existing) {
                                                 existing.value += val;
@@ -313,7 +330,6 @@
                                 }
                             }
                         });
-
                         if(!foundData) alert("แจ้งเตือน: ไม่พบคอลัมน์ 'CustName' และ 'SumOfTotalValue' ในไฟล์นี้");
                         resolve();
                     } catch (err) { reject(err); }
@@ -325,7 +341,9 @@
 
         function updateDashboard() {
             document.getElementById('centralTotalVal').innerHTML = `${currencyFormatter.format(state.centralTotal)} <span class="text-xl font-normal">฿</span>`;
-            document.getElementById('pcuTotalVal').innerHTML = `${currencyFormatter.format(state.pcuTotal)} <span class="text-xl font-normal">฿</span>`;
+            document.getElementById('pcuPrimaryTotalVal').innerHTML = `${currencyFormatter.format(state.pcuPrimaryTotal)} <span class="text-lg font-normal">฿</span>`;
+            document.getElementById('pcuOtherTotalVal').innerHTML = `${currencyFormatter.format(state.pcuOtherTotal)} <span class="text-lg font-normal">฿</span>`;
+            document.getElementById('pcuTotalVal').innerHTML = `${currencyFormatter.format(state.pcuTotal)} <span class="text-lg font-normal">฿</span>`;
             
             state.pcuList.sort((a, b) => b.value - a.value); 
             
@@ -336,7 +354,7 @@
 
             if (state.pcuList.length === 0) {
                 if (state.pcuTotal === 0 && document.getElementById('statusPcu') && document.getElementById('statusPcu').classList.contains('text-gray-200')) {
-                    // ยังไม่ได้อัปโหลด
+                    // Not uploaded yet
                 } else {
                     tbody.innerHTML = `<tr><td colspan="4" class="px-6 py-8 text-center text-gray-500">ไม่พบข้อมูล รพ.สต.</td></tr>`;
                 }
@@ -346,11 +364,16 @@
             tbody.innerHTML = '';
             state.pcuList.forEach((pcu, index) => {
                 const percentage = state.pcuTotal > 0 ? ((pcu.value / state.pcuTotal) * 100).toFixed(2) : 0;
+                const isPrimary = pcu.name.includes('ปฐมภูมิ');
+                const nameStyle = isPrimary ? "font-bold text-teal-700" : "font-medium text-emerald-700";
+
                 const tr = document.createElement('tr');
                 tr.className = "bg-white border-b hover:bg-gray-50 transition-colors";
                 tr.innerHTML = `
                     <td class="px-6 py-4 font-medium text-gray-900">${index + 1}</td>
-                    <td class="px-6 py-4 font-medium text-emerald-700">${pcu.name}</td>
+                    <td class="px-6 py-4 ${nameStyle}">
+                        ${isPrimary ? '<i class="fa-solid fa-user-doctor mr-1 text-teal-500"></i> ' : ''}${pcu.name}
+                    </td>
                     <td class="px-6 py-4 text-right font-semibold text-gray-700">${currencyFormatter.format(pcu.value)}</td>
                     <td class="px-6 py-4 text-center">
                         <div class="flex items-center justify-center gap-2">
@@ -376,7 +399,7 @@
         }
 
         function resetData() {
-            state = { centralTotal: 0, pcuTotal: 0, pcuList: [] };
+            state = { centralTotal: 0, pcuPrimaryTotal: 0, pcuOtherTotal: 0, pcuTotal: 0, pcuList: [] };
             if(centralInput) centralInput.value = '';
             if(pcuInput) pcuInput.value = '';
             
@@ -387,7 +410,10 @@
             if(document.getElementById('statusPcu')) document.getElementById('statusPcu').classList.replace('text-emerald-500', 'text-gray-200');
             
             if(document.getElementById('centralTotalVal')) document.getElementById('centralTotalVal').innerHTML = `0.00 <span class="text-xl font-normal">฿</span>`;
-            if(document.getElementById('pcuTotalVal')) document.getElementById('pcuTotalVal').innerHTML = `0.00 <span class="text-xl font-normal">฿</span>`;
+            if(document.getElementById('pcuPrimaryTotalVal')) document.getElementById('pcuPrimaryTotalVal').innerHTML = `0.00 <span class="text-lg font-normal">฿</span>`;
+            if(document.getElementById('pcuOtherTotalVal')) document.getElementById('pcuOtherTotalVal').innerHTML = `0.00 <span class="text-lg font-normal">฿</span>`;
+            if(document.getElementById('pcuTotalVal')) document.getElementById('pcuTotalVal').innerHTML = `0.00 <span class="text-lg font-normal">฿</span>`;
+            
             if(document.getElementById('hospitalCount')) document.getElementById('hospitalCount').innerText = `0 รายการ`;
             
             if(document.getElementById('pcuTableBody')) {
@@ -398,39 +424,56 @@
             if(document.getElementById('tableFooter')) document.getElementById('tableFooter').classList.add('hidden');
         }
 
-        // ฟังก์ชัน Export เป็น PNG (ปรับแต่งการบังคับ Layout เพิ่มเติม)
+        // ฟังก์ชัน Export เป็น PNG (แก้ไขให้รองรับมือถือและแอปแชท)
         async function exportToPNG() {
             const element = document.getElementById('captureArea');
-            
             showAlert(`กำลังสร้างไฟล์ภาพ PNG กรุณารอสักครู่...`);
             
-            // รอโหลด Fonts ให้เสร็จ
-            await document.fonts.ready;
+            // รอโหลด Fonts ให้สมบูรณ์ ป้องกันตัวอักษรหาย
+            if (document.fonts && document.fonts.ready) {
+                await document.fonts.ready;
+            }
             
             const originalScrollY = window.scrollY;
-            window.scrollTo(0, 0);
+            window.scrollTo(0, 0); // เลื่อนจอไปบนสุดป้องกันภาพแหว่ง
             
             html2canvas(element, {
                 scale: 2, 
                 backgroundColor: '#f3f4f6',
                 useCORS: true,
+                allowTaint: true, // ป้องกันการบล็อกการเรนเดอร์ในบางเบราว์เซอร์
                 scrollY: 0,
-                // ล็อกความกว้างเป็น Desktop เพื่อป้องกัน Responsive พัง
+                // ล็อกความกว้าง
                 windowWidth: 1024,
                 onclone: function(clonedDoc) {
-                    // บังคับความกว้างของ Container ในโคลน
                     const clonedArea = clonedDoc.getElementById('captureArea');
                     if(clonedArea) {
+                        // บังคับความกว้างและฟอนต์สำรองอย่างเด็ดขาด
                         clonedArea.style.width = '1024px';
+                        clonedArea.style.minWidth = '1024px';
                         clonedArea.style.margin = '0 auto';
                         clonedArea.style.padding = '32px';
+                        clonedArea.style.fontFamily = "'Prompt', Tahoma, sans-serif";
+
+                        // จัดการบังคับ Grid ให้ออกมาเหมือน Desktop เสมอแม้จะแคปจากมือถือ
+                        const gridContainer = clonedArea.querySelector('.auto-grid-export');
+                        if(gridContainer) {
+                            gridContainer.style.display = 'grid';
+                            gridContainer.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))';
+                        }
                     }
                 }
             }).then(canvas => {
                 window.scrollTo(0, originalScrollY);
 
+                const months = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+                const date = new Date();
+                const monthName = months[date.getMonth()];
+                const year = date.getFullYear() + 543;
+                const fileName = `สรุปมูลค่าคงคลังวัคซีน_${monthName}_${year}.png`;
+
                 const link = document.createElement('a');
-                link.download = 'สรุปมูลค่าคงคลังวัคซีน.png';
+                link.download = fileName;
                 link.href = canvas.toDataURL('image/png', 1.0);
                 link.click();
                 
